@@ -96,7 +96,7 @@ export default function LoginForm({ setSlide }) {
 	return (
 		<div className="">
 			{loggingIn && (
-				<div className="ml-10 mt-4 flex flex-col items-center">
+				<div className="ml-10 mt-4 flex flex-col items-center" role="status" aria-live="polite">
 					<h1 className="text-base">Signing In</h1>
 					<img className="m-4 animate-spin" src={ellipse} srcSet={`${ellipse2} 2x, ${ellipse3} 3x`} alt="" />
 					<h1 className="text-md">Sit tight...gathering your stuff.</h1>
@@ -105,8 +105,12 @@ export default function LoginForm({ setSlide }) {
 			{!hideLogin && (
 				<form noValidate onSubmit={handleSubmit}>
 					<div className="flex flex-col items-start space-y-2 justify-center -mt-7 md:-mt-2">
-						{error ? <h3 className="font-bold text-red-600">Error: Username or Password incorrect</h3> : null}
-						<label className="w-full text-gray-50 tracking-wider">
+						{error ? (
+							<h3 id="login-error" className="font-bold text-red-600" role="alert">
+								Error: Username or Password incorrect
+							</h3>
+						) : null}
+						<label htmlFor="username" className="w-full text-gray-50 tracking-wider">
 							Username:
 							<input
 								autoCapitalize="off"
@@ -114,39 +118,44 @@ export default function LoginForm({ setSlide }) {
 								onChange={handleChange}
 								value={formData.username}
 								id="username"
+								name="username"
 								type="text"
 								autoComplete="username"
+								aria-describedby={error ? "login-error" : undefined}
 							/>
 						</label>
-						<label className="w-full text-gray-50 tracking-wider">
+						<label htmlFor="password" className="w-full text-gray-50 tracking-wider">
 							Password:
 							<input
 								className="focus:ring-0 w-full px-2 py-1 mb-4 text-gray-900 text-xs sm:text-sm"
 								onChange={handleChange}
 								value={formData.password}
 								id="password"
+								name="password"
 								type="password"
 								autoComplete="current-password"
+								aria-describedby={error ? "login-error" : undefined}
 							/>
 						</label>
 						<div className="flex items-center justify-end space-x-3 flex-end w-full">
-							<p onClick={() => setSlide("")} className="btn-secondary">
+							<button type="button" onClick={() => setSlide("")} className="btn-secondary">
 								Cancel
-							</p>
+							</button>
 							<button type="submit" className="btn-primary">
 								<span>Login</span>
 							</button>
 						</div>
 						<div className="pt-2 w-full">
-							<p
+							<button
+								type="button"
 								onClick={() => {
 									setShowForgotPw(true)
 									setHideLogin(true)
 								}}
-								className="text-gray-50 tracking-wider inline cursor-pointer hover:text-red-600 float-right"
+								className="text-gray-50 tracking-wider inline cursor-pointer hover:text-red-600 float-right bg-transparent border-0 p-0"
 							>
 								Forgot Password ?
-							</p>
+							</button>
 						</div>
 						{forgotPwResult &&
 							(forgotPwResult.hasOwnProperty("error") ? (
@@ -177,7 +186,7 @@ export default function LoginForm({ setSlide }) {
 						</p>
 					</div>
 					<div className="flex flex-col items-start space-y-2 justify-center">
-						<label className="w-full text-gray-50 tracking-wider">
+						<label htmlFor="userEmail" className="w-full text-gray-50 tracking-wider">
 							Email Address:
 							<input
 								autoCapitalize="off"
@@ -185,12 +194,14 @@ export default function LoginForm({ setSlide }) {
 								onChange={handlePwForm}
 								value={emailFormData}
 								id="userEmail"
+								name="userEmail"
 								type="text"
-								autoComplete=""
+								autoComplete="email"
 							/>
 						</label>
 						<div className="pt-4 flex items-center justify-end space-x-4 flex-end w-full">
-							<p
+							<button
+								type="button"
 								onClick={() => {
 									setShowForgotPw(false)
 									setHideLogin(false)
@@ -198,7 +209,7 @@ export default function LoginForm({ setSlide }) {
 								className="btn-secondary"
 							>
 								Cancel
-							</p>
+							</button>
 							<button type="submit" className="btn-primary">
 								Submit
 							</button>
