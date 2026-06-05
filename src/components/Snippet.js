@@ -108,10 +108,9 @@ export default function Snippet({
 				</div>
 			</div>
 			<pre className="font-mono text-xs tracking-normal leading-5">
-				<code
-					dangerouslySetInnerHTML={{ __html: code }}
-					className={`language-${parseFormat} border border-gray-500 px-4 py-3 h-96 subpixel-antialiased`}
-				></code>
+				<code className={`language-${parseFormat} border border-gray-500 px-4 py-3 h-96 subpixel-antialiased`}>
+					{code}
+				</code>
 			</pre>
 			{notes ? (
 				<div className="px-4">
